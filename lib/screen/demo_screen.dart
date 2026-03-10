@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:working_with_widgets/widgets/alert_dialog.dart';
+import 'package:working_with_widgets/widgets/dropdown_button.dart';
 import 'package:working_with_widgets/widgets/futurebuilder_json.dart';
 import 'package:working_with_widgets/widgets/search_bar.dart';
 
@@ -21,9 +22,10 @@ class _DemoScreenState extends State<DemoScreen> {
   Widget build(BuildContext context) {
     final screens = [
       AlertDialogWidget(),
-      SearchBarWidget(),
       ListviewBuilderWidget(),
+      SearchBarWidget(),
       FutureBuilderJson(),
+      DropDownButtonWidget(),
     ];
 
     return Scaffold(
@@ -34,28 +36,34 @@ class _DemoScreenState extends State<DemoScreen> {
       ),
       body: screens[currentIndex],
       bottomNavigationBar: BottomNavigationBar(
+        selectedItemColor: Colors.redAccent,
+        unselectedItemColor: Colors.black87,
         currentIndex: currentIndex,
         onTap: (index){
           setState(() {
             currentIndex = index;
           });
         },
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.screen_lock_portrait),
+            icon: const Icon(Icons.screen_lock_portrait),
             label: 'AlertDialog',
           ),
-          BottomNavigationBarItem(
+          const BottomNavigationBarItem(
             icon: Icon(Icons.list),
             label: 'Listview',
           ),
-          BottomNavigationBarItem(
+          const BottomNavigationBarItem(
+            icon: Icon(Icons.search),
+            label: 'searchBar',
+          ),
+          const BottomNavigationBarItem(
             icon: Icon(Icons.list_alt),
             label: 'FutureBuilder',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.search),
-            label: 'searchBar',
+          const BottomNavigationBarItem(
+            icon: Icon(Icons.abc),
+            label: 'dropdown',
           ),
         ],
 

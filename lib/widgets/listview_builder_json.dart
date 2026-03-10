@@ -23,11 +23,17 @@ class _ListviewBuilderWidgetState extends State<ListviewBuilderWidget> {
       return StudentModel.fromMap(element);
     }).toList();
 
-    void increament(){
+    void increment(){
       setState(() {
-        if(count<11 || count == 0){
+        if(count<10 || count == 0){
           count++;
-        } else {
+        }
+      });
+    }
+
+    void decrement(){
+      setState(() {
+        if(count>0){
           count--;
         }
 
@@ -55,9 +61,22 @@ class _ListviewBuilderWidgetState extends State<ListviewBuilderWidget> {
                   ),
                 );
           })),
-          FloatingActionButton(onPressed: (){
-            increament();
-          })
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              FloatingActionButton(
+                  child: Icon(Icons.add),
+                  onPressed: (){
+                    increment();
+                  }),
+              FloatingActionButton(
+                  child: Icon(Icons.exposure_minus_1),
+                  onPressed: (){
+                    decrement();
+                  }),
+            ],
+          ),
+
         ],
       ),
     );

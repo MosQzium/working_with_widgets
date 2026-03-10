@@ -1,9 +1,6 @@
 import 'dart:convert';
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-
 import '../post.dart';
 
 class FutureBuilderJson extends StatefulWidget {
@@ -22,6 +19,7 @@ class _FutureBuilderJsonState extends State<FutureBuilderJson> {
 
       return (content as List).map((element) => Post.fromJson(element)
       ).toList();
+
     } else {
       throw Exception('Failed to load Post: ${response.statusCode}');
     }
@@ -34,8 +32,6 @@ class _FutureBuilderJsonState extends State<FutureBuilderJson> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          ElevatedButton(onPressed: (){}, child: Text('delete')),
-          SizedBox(height: 20.0),
           Expanded(
             child: FutureBuilder(
             future: fetchData(),
